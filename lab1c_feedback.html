@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Feedback Survey</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: lightyellow;
+        }
+
+        form {
+            background-color: white;
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+        }
+
+        input, select, textarea, button {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+        }
+
+        button {
+            background-color: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #output {
+            background-color: white;
+            padding: 10px;
+            margin: 20px auto;
+            width: 80%;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Event Feedback Form</h2>
+
+    <form id="feedbackForm">
+
+        <input type="text" id="name"
+               placeholder="Student Name" required>
+
+        <select id="rating" required>
+            <option value="">Select Rating</option>
+            <option>Excellent</option>
+            <option>Good</option>
+            <option>Average</option>
+        </select>
+
+        <textarea id="feedback"
+                  placeholder="Your Feedback" required></textarea>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <button onclick="showData()">View Feedback</button>
+
+    <p id="output"></p>
+
+    <script>
+        document.getElementById("feedbackForm").onsubmit = function(e) {
+
+            e.preventDefault();
+
+            let data = JSON.parse(
+                localStorage.getItem("feedback") || "[]"
+            );
+
+            let response = {
+                name: document.getElementById("name").value,
+                rating: document.getElementById("rating").value,
+                feedback: document.getElementById("feedback").value
+            };
+
+            data.push(response);
+
+            localStorage.setItem("feedback", JSON.stringify(data));
+
+            alert("Feedback Saved Successfully!");
+
+            this.reset();
+        };
+
+        function showData() {
+
+            let data = JSON.parse(
+                localStorage.getItem("feedback") || "[]"
+            );
+
+            document.getElementById("output").textContent =
+                JSON.stringify(data, null, 2);
+        }
+    </script>
+
+</body>
+</html>

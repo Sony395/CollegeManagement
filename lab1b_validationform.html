@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Form Validation</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: lightblue;
+        }
+
+        form {
+            background-color: white;
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+        }
+
+        input, button {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+        }
+
+        button {
+            background-color: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Student Form Validation</h2>
+
+    <form id="myForm">
+
+        <input type="text" id="name"
+               placeholder="Enter Name">
+
+        <input type="email" id="email"
+               placeholder="Enter Email">
+
+        <input type="password" id="password"
+               placeholder="Enter Password">
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <p id="msg"></p>
+
+    <script>
+        document.getElementById("myForm").onsubmit = function(e) {
+
+            e.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+
+            if (name == "" || email == "" || password == "") {
+                document.getElementById("msg").innerHTML =
+                    "All fields are required";
+            }
+            else if (password.length < 8) {
+                document.getElementById("msg").innerHTML =
+                    "Password must have 8 characters";
+            }
+            else {
+                document.getElementById("msg").innerHTML =
+                    "Validation Successful!";
+            }
+        };
+    </script>
+
+</body>
+</html>
